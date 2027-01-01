@@ -42,8 +42,55 @@ function useTimecode() {
 export default function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
   const timecode = useTimecode();
+
+  // Reliable muted autoplay: set properties directly (some browsers ignore
+  // React attributes), retry on readiness, visibility and first interaction.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.setAttribute("webkit-playsinline", "true");
+    video.setAttribute("disablepictureinpicture", "true");
+
+    let cancelled = false;
+    const tryPlay = () => {
+      if (cancelled) return;
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => undefined);
+    };
+    tryPlay();
+    video.addEventListener("canplay", tryPlay);
+    video.addEventListener("loadeddata", tryPlay);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tryPlay();
+    };
+    const onInteract = () => {
+      tryPlay();
+      if (!video.paused) {
+        window.removeEventListener("pointerdown", onInteract);
+        window.removeEventListener("touchstart", onInteract);
+        window.removeEventListener("scroll", onInteract);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pointerdown", onInteract);
+    window.addEventListener("touchstart", onInteract, { passive: true });
+    window.addEventListener("scroll", onInteract, { passive: true });
+    return () => {
+      cancelled = true;
+      video.removeEventListener("canplay", tryPlay);
+      video.removeEventListener("loadeddata", tryPlay);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pointerdown", onInteract);
+      window.removeEventListener("touchstart", onInteract);
+      window.removeEventListener("scroll", onInteract);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
@@ -93,6 +140,7 @@ export default function Hero() {
             className="absolute inset-0 h-full w-full object-cover object-right"
           />
           <video
+            ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-[1600ms] ${
               videoReady ? "opacity-100" : "opacity-0"
             }`}
@@ -101,8 +149,11 @@ export default function Hero() {
             muted
             loop
             playsInline
+            disablePictureInPicture
+            poster="/assets/hero-poster.webp"
             preload="auto"
             onLoadedData={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
             aria-hidden
           />
         </motion.div>
