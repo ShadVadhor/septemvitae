@@ -1,5 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { trpc } from "@/lib/trpc";
+import type { SampleRequestResponse } from "@shared/sampleRequest";
+import { useMutation } from "@tanstack/react-query";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Section } from "./primitives";
@@ -86,7 +87,19 @@ export default function SampleForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [reference, setReference] = useState<string | null>(null);
 
-  const submit = trpc.samples.submit.useMutation({
+  const submit = useMutation({
+    mutationFn: async (payload: FormState) => {
+      const res = await fetch("/api/sample-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => null)) as SampleRequestResponse | null;
+      if (!res.ok || !data || !data.success) {
+        throw new Error(data && !data.success ? data.error : "Something went wrong. Please try again.");
+      }
+      return data;
+    },
     onSuccess: data => {
       setReference(data.reference ?? "received");
       setForm(EMPTY);
