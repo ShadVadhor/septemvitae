@@ -1,4 +1,8 @@
+import { STRAINS } from "@/content/strains";
+import { lazy, Suspense } from "react";
 import { Note, Reveal, Section } from "./primitives";
+
+const CarrierViewer = lazy(() => import("./CarrierViewer"));
 
 const STEPS = [
   {
@@ -130,50 +134,6 @@ export function Platform() {
   );
 }
 
-const STRAINS: { name: string; role: string; rationale: string; category: string }[] = [
-  {
-    name: "Lactobacillus plantarum",
-    role: "Organic-acid metabolism and nutrient mobilisation",
-    rationale: "Lowers local pH in the rhizosphere and conditions the soil matrix.",
-    category: "Lactic-acid bacterium",
-  },
-  {
-    name: "Saccharomyces cerevisiae",
-    role: "Organic-matter metabolism and bioactive compounds",
-    rationale: "Contributes vitamins and growth factors; improves organic-matter turnover.",
-    category: "Yeast",
-  },
-  {
-    name: "Rhodopseudomonas palustris",
-    role: "Versatile metabolism and nitrogen-fixing potential",
-    rationale: "Dual metabolic pathways; degrades complex carbon compounds.",
-    category: "Phototrophic bacterium",
-  },
-  {
-    name: "Pseudomonas putida",
-    role: "Phosphorus mobilisation and root-associated activity",
-    rationale: "Solubilises phosphate and produces siderophores that improve iron access.",
-    category: "Root-associated bacterium",
-  },
-  {
-    name: "Bacillus subtilis",
-    role: "Enzyme activity and rhizosphere support",
-    rationale: "Secretes enzymes and lipopeptides; stress-tolerant, spore-forming.",
-    category: "Endospore-forming bacterium",
-  },
-  {
-    name: "Azotobacter chroococcum",
-    role: "Free-living biological nitrogen fixation",
-    rationale: "Fixes atmospheric nitrogen independently of root association.",
-    category: "Free-living diazotroph",
-  },
-  {
-    name: "Azospirillum brasilense",
-    role: "Root-associated nitrogen fixation and auxin signalling",
-    rationale: "Associative N-fixation and auxin production stimulate root growth.",
-    category: "Associative diazotroph",
-  },
-];
 
 export function Consortium() {
   return (
@@ -225,36 +185,29 @@ export function Consortium() {
         <p className="label-mono mt-2 text-[0.55rem] text-muted-ink md:hidden">Scroll to view full table →</p>
       </div>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-center">
-        <Reveal className="lg:col-span-5">
-          <figure>
-            <div className="overflow-hidden bg-paper">
-              <img
-                src="/assets/nanocarrier.webp"
-                alt="Conceptual illustration of the chitosan nanocarrier associating with microbial cells"
-                className="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-                width={800}
-                height={500}
-              />
+      <Reveal className="mt-14">
+        <Suspense
+          fallback={
+            <div className="flex h-[420px] items-center justify-center border hairline bg-paper">
+              <span className="label-mono animate-pulse text-[0.6rem] text-muted-ink">
+                Loading 3D model…
+              </span>
             </div>
-            <figcaption className="label-mono mt-3 text-[0.6rem] leading-relaxed text-muted-ink">
-              Fig. 3 — Conceptual carrier artwork; not microscopy or to scale.
-            </figcaption>
-          </figure>
-        </Reveal>
-        <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.05}>
-          <p className="font-serif text-2xl leading-snug text-ink">
-            A consortium of bacteria, a yeast, a phototroph and two diazotrophs differs in growth
-            kinetics, oxygen requirements and counting methods.
-          </p>
-          <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
-            Quality release therefore reports the identity and recoverable viability of each member,
-            not a single pooled number. The nanocarrier is designed to protect associated cells and
-            moderate the release of actives into the rhizosphere.
-          </p>
-        </Reveal>
-      </div>
+          }
+        >
+          <CarrierViewer />
+        </Suspense>
+        <p className="mt-6 max-w-3xl font-serif text-xl leading-snug text-ink">
+          A consortium of bacteria, a yeast, a phototroph and two diazotrophs differs in growth kinetics,
+          oxygen requirements and counting methods.
+        </p>
+        <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
+          Quality release therefore reports the identity and recoverable viability of each member, not a
+          single pooled number. Each strain is cultured separately and associated with the chitosan
+          carrier, which is designed to protect the cells and moderate the release of actives into the
+          rhizosphere.
+        </p>
+      </Reveal>
     </Section>
   );
 }
