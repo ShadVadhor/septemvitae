@@ -33,3 +33,6 @@ Chosen: **(a) Swiss scientific journal / laboratory dossier** (fits "like a labo
 - **Brand Voice**: measured scientific confidence with explicit limits. e.g. "Seven microorganisms. One nano-engineered delivery system." / "Read the evidence before you trust the claim."
 - **Wordmark & Logo**: "SEPTEM VITAE" in tracked uppercase Inter with the supplied leaf/tulip emblem (navy) and a small ® mark.
 - **Signature Brand Color**: Septem Steel Blue #3E6A8C (deep variant #24425F).
+
+## Section 01 Delivery Platform (Jan 2027)
+Scroll-driven four-stage sequence (Protect, Associate, Release, Support) in client/src/components/site/Platform.tsx with sticky media panel, crossfades, clickable progress ticks, spec cells and a delivery-data grid. Images: stage-protect/associate/support.webp, rootzone.webp.
