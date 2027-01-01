@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Note, Reveal, Section } from "./primitives";
+import { SPECS, SpecDialog } from "./SpecDialog";
 
 type Stage = {
   key: string;
@@ -69,14 +70,7 @@ const STAGES: Stage[] = [
   },
 ];
 
-const SPECS: [string, string, string][] = [
-  ["Carrier diameter", "150 ± 20 nm", "Published mean, DLS [1]"],
-  ["Release window", "30–60 days", "Reported in vitro [1]"],
-  ["Molybdenum", "2 ppm", "Nitrogenase cofactor [3]"],
-  ["Silicon", "150 ppm", "Structural & stress-response support [3]"],
-  ["Growth signalling", "2:1:2", "IAA : zeatin : gibberellin [1, 3]"],
-  ["Supporting ingredients", "Seaweed · amino acids", "Formulation components [3]"],
-];
+
 
 function StageMedia({
   index,
@@ -178,6 +172,7 @@ function StageMedia({
 
 export function Platform() {
   const [active, setActive] = useState(0);
+  const [openSpec, setOpenSpec] = useState<number | null>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const jumpTo = (i: number) =>
     stepRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -297,22 +292,37 @@ export function Platform() {
       <Reveal className="mt-20">
         <div className="flex flex-col justify-between gap-2 border-b hairline-strong pb-3 sm:flex-row sm:items-end">
           <h3 className="label-mono text-steel">Carrier & supporting combination</h3>
-          <span className="label-mono text-[0.6rem] text-muted-ink">Standard BM7 formulation</span>
+          <span className="label-mono text-[0.6rem] text-muted-ink">
+            Standard BM7 formulation · select a card for details
+          </span>
         </div>
         <div className="grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
-          {SPECS.map(([p, v, b], i) => (
-            <div
-              key={p}
-              className="group relative bg-white p-6 transition-colors duration-300 hover:bg-paper"
+          {SPECS.map((sp, i) => (
+            <button
+              key={sp.key}
+              type="button"
+              onClick={() => setOpenSpec(i)}
+              aria-haspopup="dialog"
+              className="group relative flex flex-col bg-white p-6 text-left transition-colors duration-300 hover:bg-paper focus-visible:bg-paper focus-visible:outline-none"
             >
               <div className="flex items-center justify-between">
-                <span className="label-mono text-[0.58rem] text-muted-ink">{p}</span>
+                <span className="label-mono text-[0.58rem] text-muted-ink">{sp.label}</span>
                 <span className="label-mono text-[0.55rem] text-steel">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <p className="tabular mt-4 font-serif text-[1.75rem] leading-tight text-navy">{v}</p>
-              <p className="mt-3 text-[0.78rem] text-muted-ink">{b}</p>
+              <p className="tabular mt-4 font-serif text-[1.75rem] leading-tight text-navy">{sp.value}</p>
+              <div className="mt-auto flex items-end justify-between gap-4 pt-4">
+                <p className="text-[0.78rem] text-muted-ink">{sp.short}</p>
+                <span className="flex shrink-0 items-center gap-1.5 text-[0.7rem] text-steel">
+                  <span className="label-mono text-[0.55rem]">Details</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-steel/40 transition-all duration-300 group-hover:border-steel group-hover:bg-steel group-hover:text-white">
+                    <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden>
+                      <path d="M6 2v8M2 6h8" stroke="currentColor" strokeWidth="1.3" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
               <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-steel transition-all duration-500 group-hover:w-full" />
-            </div>
+            </button>
           ))}
         </div>
       </Reveal>
@@ -324,6 +334,12 @@ export function Platform() {
           number has not been verified. Whole microorganisms are not converted into nanoparticles.
         </Note>
       </div>
+
+      <SpecDialog
+        index={openSpec}
+        onClose={() => setOpenSpec(null)}
+        onNavigate={setOpenSpec}
+      />
     </Section>
   );
 }

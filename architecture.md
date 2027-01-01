@@ -36,3 +36,4 @@ Chosen: **(a) Swiss scientific journal / laboratory dossier** (fits "like a labo
 
 ## Section 01 Delivery Platform (Jan 2027)
 Scroll-driven four-stage sequence (Protect, Associate, Release, Support) in client/src/components/site/Platform.tsx with sticky media panel, crossfades, clickable progress ticks, spec cells and a delivery-data grid. Images: stage-protect/associate/support.webp, rootzone.webp.
+Carrier & supporting combination cards open a detail dialog (client/src/components/site/SpecDialog.tsx): explanation, role, key points, status note, figure, prev/next and arrow-key navigation, Escape/backdrop close, body scroll lock.
