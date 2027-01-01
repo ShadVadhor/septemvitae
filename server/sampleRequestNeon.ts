@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { sampleRequestSchema, type SampleRequestResponse } from "../shared/sampleRequest";
+import { sampleRequestSchema, type SampleRequestResponse } from "../shared/sampleRequest.js";
 
 const MAX_BODY_BYTES = 16_000;
 

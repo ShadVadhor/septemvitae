@@ -1,4 +1,4 @@
-import { handleSampleRequestHttp } from "../server/sampleRequestNeon";
+import { handleSampleRequestHttp } from "../server/sampleRequestNeon.js";
 
 export function POST(request: Request) {
   return handleSampleRequestHttp(request);
