@@ -1,25 +1,26 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import Evidence from "@/components/site/Evidence";
+import Hero from "@/components/site/Hero";
+import { Quality, Range } from "@/components/site/Product";
+import { References, SiteFooter } from "@/components/site/References";
+import SampleForm from "@/components/site/SampleForm";
+import { Consortium, Platform } from "@/components/site/Science";
+import SiteHeader from "@/components/site/SiteHeader";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-white text-ink">
+      <SiteHeader />
       <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+        <Hero />
+        <Platform />
+        <Consortium />
+        <Evidence />
+        <Range />
+        <Quality />
+        <SampleForm />
+        <References />
       </main>
+      <SiteFooter />
     </div>
   );
 }

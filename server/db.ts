@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertSampleRequest, InsertUser, sampleRequests, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -212,4 +212,12 @@ export async function updateUserTeamRole(
   return { updated: getAffectedRows(result) === 1 };
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function createSampleRequest(request: InsertSampleRequest): Promise<{ id: number }> {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database is not available");
+  }
+  const result = await db.insert(sampleRequests).values(request);
+  const insertId = Array.isArray(result) ? result[0]?.insertId : undefined;
+  return { id: typeof insertId === "number" ? insertId : 0 };
+}

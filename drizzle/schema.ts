@@ -27,4 +27,24 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Sample request submissions from the public "Request a sample" form.
+ */
+export const sampleRequests = mysqlTable("sample_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  fullName: varchar("fullName", { length: 160 }).notNull(),
+  organization: varchar("organization", { length: 200 }),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 60 }),
+  country: varchar("country", { length: 120 }).notNull(),
+  crop: varchar("crop", { length: 200 }).notNull(),
+  farmArea: varchar("farmArea", { length: 120 }),
+  variant: mysqlEnum("variant", ["BM7", "BM8", "BM6", "Not sure"]).default("BM7").notNull(),
+  message: text("message"),
+  status: mysqlEnum("status", ["new", "contacted", "shipped", "closed"]).default("new").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SampleRequest = typeof sampleRequests.$inferSelect;
+export type InsertSampleRequest = typeof sampleRequests.$inferInsert;
