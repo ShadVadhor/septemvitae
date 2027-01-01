@@ -9,6 +9,10 @@
 ## Page structure (single page, `/`)
 Nav → Hero → Trust bar (ADL USA · Nanogeios Laboratory USA · peer-reviewed research) → Innovation (carrier) → Consortium table → Performance & evidence → Range → Quality & application → Sample form → References & developers → Footer.
 
+## Hero media
+
+`client/public/assets/hero-cinematic.mp4` — 8 s generated push-in on the nanocarrier (white lab space), mirrored to a 16 s seamless loop (≈1.3 MB, 720p). Poster `hero-poster.webp` (16:9 keyframe). Parallax via framer-motion useScroll + pointer springs; grain via inline SVG turbulence.
+
 ## Design
 Styles considered:
 - (a) Swiss scientific journal — white, hairline rules, numbered sections, mono data labels — 0.07
